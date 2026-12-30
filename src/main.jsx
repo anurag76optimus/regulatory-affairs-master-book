@@ -33,7 +33,6 @@ function App(){
   useEffect(()=>{
     gsap.fromTo(".hero-copy",{y:34,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out",delay:.12});
     gsap.fromTo(".hero-orb",{scale:.72,opacity:0},{scale:1,opacity:.45,duration:1.5,ease:"power2.out",stagger:.2});
-    gsap.fromTo(".side-panel",{x:-24,opacity:0},{x:0,opacity:1,duration:.8,ease:"power3.out",delay:.35});
     gsap.fromTo(".intro-card",{y:28,opacity:0},{y:0,opacity:1,duration:.8,ease:"power3.out",delay:.4});
   },[]);
 
@@ -46,7 +45,7 @@ function App(){
   return <div className={dark?"app dark":"app"} ref={hero}>
     <header className="hero">
       <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/><div className="hero-grid"/>
-      <button className="mobile-menu" onClick={()=>setMobileNav(!mobileNav)}>{mobileNav?<X/>:<Menu/>}</button>
+      <button className="mobile-menu" aria-label={mobileNav?"Close chapter menu":"Open chapter menu"} aria-expanded={mobileNav} onClick={()=>setMobileNav(!mobileNav)}>{mobileNav?<X/>:<Menu/>}</button>
       <div className="hero-copy">
         <div className="eyebrow"><Sparkles size={14}/> PROFESSIONAL LEARNING REFERENCE · INDIA + GLOBAL</div>
         <h1>Regulatory Affairs<br/><span>Master Book</span></h1>
