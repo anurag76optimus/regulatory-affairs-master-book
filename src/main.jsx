@@ -53,7 +53,13 @@ function App(){
         <p>A structured beginner-to-advanced learning reference for Regulatory Affairs in CRO and pharmaceutical organisations. Explore regulations, submissions, clinical-trial documentation, quality systems, safety, technology and practical workflows.</p>
         <div className="hero-pills"><span><BookOpen size={15}/> 26 Chapters</span><span>Interactive topics</span><span>Bookmarks · Notes · Progress</span></div>
       </div>
-      <div className="hero-decoration"><div className="book-visual"><div className="book-spine"/><BookOpen size={72}/><b>RA</b><small>MASTER BOOK</small></div></div>
+      <div className="hero-decoration">
+        <div className="orbit orbit-a"/><div className="orbit orbit-b"/>
+        <div className="book-visual"><div className="book-spine"/><BookOpen size={66}/><b>RA</b><small>MASTER BOOK</small><em>INDIA · GLOBAL</em></div>
+        <div className="hero-float float-animal"><span className="float-icon">🐀</span><div><b>Nonclinical Studies</b><small>Animal safety models</small></div></div>
+        <div className="hero-float float-safety"><span className="float-icon">🧪</span><div><b>Toxicology & Safety</b><small>Evidence-led assessment</small></div></div>
+        <div className="hero-float float-globe"><span className="float-icon">🌐</span><div><b>Global Regulations</b><small>FDA · EMA · CDSCO</small></div></div>
+      </div>
     </header>
 
     <div className="workspace">
@@ -75,6 +81,15 @@ function App(){
           <div className="notice"><b>Important learning note:</b> Regulatory requirements change by country, product type and date. This book is an educational foundation, not a substitute for the current official regulation, authority portal, approved SOP or legal advice. Always verify the latest version before making a submission or compliance decision.</div>
           <div className="lifecycle"><b><Network size={16}/> Interactive regulatory lifecycle map</b><div className="flow-map">{flow.map(([title,desc],i)=><React.Fragment key={title}><button className={`flow-node ${diagramStep===i?"selected":""}`} onClick={()=>setDiagramStep(i)}><span>{String(i+1).padStart(2,"0")}</span>{title}</button>{i<flow.length-1&&<span className="flow-arrow">→</span>}</React.Fragment>)}</div><AnimatePresence mode="wait"><motion.div key={diagramStep} className="flow-detail" initial={{opacity:0,x:12}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-12}} transition={{duration:.2}}><b>{flow[diagramStep][0]}</b><p>{flow[diagramStep][1]}</p></motion.div></AnimatePresence></div>
         </motion.section>
+
+        <section className="visual-lab">
+          <div className="visual-lab-head"><div><span className="intro-kicker">VISUAL LEARNING STUDIO</span><h2>Explore the science behind regulation</h2><p>Understand key regulatory concepts through visual study cards and interactive learning cues.</p></div><span className="lab-badge"><Sparkles size={15}/> Learn visually</span></div>
+          <div className="visual-grid">
+            <article className="visual-tile animal-tile"><div className="tile-art"><div className="art-glow"/><span className="animal-emoji">🐀</span><span className="art-tag">NONCLINICAL</span></div><div className="tile-copy"><span>01 · PRECLINICAL</span><h3>Animal Studies</h3><p>Explore the role of relevant animal models in nonclinical safety and pharmacology studies.</p></div></article>
+            <article className="visual-tile tox-tile"><div className="tile-art"><div className="tube-row"><i/><i/><i/></div><span className="art-tag">SAFETY SCIENCE</span></div><div className="tile-copy"><span>02 · TOXICOLOGY</span><h3>Toxicity Assessment</h3><p>Learn how toxicology evidence contributes to identifying potential risks before human exposure.</p></div></article>
+            <article className="visual-tile shield-tile"><div className="tile-art"><div className="shield-art">✓</div><span className="art-tag">QUALITY & SAFETY</span></div><div className="tile-copy"><span>03 · RISK CONTROL</span><h3>Safety Evaluation</h3><p>Connect study findings, risk assessment and regulatory decisions across development.</p></div></article>
+          </div>
+        </section>
 
         <div className="chapter-list">
           {filtered.map(({c,i,topics})=><motion.section id={`chapter-${i+1}`} key={i} className="chapter-card" onViewportEnter={()=>setActive(i)} viewport={{amount:.16,once:false}} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} transition={{duration:.55,ease:[.2,.7,.2,1]}}>
