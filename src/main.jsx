@@ -45,6 +45,10 @@ function App(){
   return <div className={dark?"app dark":"app"} ref={hero}>
     <header className="hero">
       <div className="hero-orb orb-one"/><div className="hero-orb orb-two"/><div className="hero-grid"/>
+      <div className="creator-badge" aria-label="Created by Anurag Patel">
+        <span className="creator-badge-star">✦</span>
+        <span><small>CREATED BY</small><strong>Anurag Patel</strong></span>
+      </div>
       <button className="mobile-menu" aria-label={mobileNav?"Close chapter menu":"Open chapter menu"} aria-expanded={mobileNav} onClick={()=>setMobileNav(!mobileNav)}>{mobileNav?<X/>:<Menu/>}</button>
       <div className="hero-copy">
         <div className="eyebrow"><Sparkles size={14}/> PROFESSIONAL LEARNING REFERENCE · INDIA + GLOBAL</div>
@@ -102,6 +106,15 @@ function App(){
           </motion.section>)}
           {!filtered.length&&<div className="empty-state"><Search size={28}/><h3>No matching topics found</h3><p>Try another regulatory term or chapter name.</p></div>}
         </div>
+        <section className="creator-signature" aria-label="About the creator">
+          <div className="signature-glow"/>
+          <div className="signature-kicker"><span/> CREATED &amp; DEVELOPED BY <span/></div>
+          <h2>Anurag <em>Patel</em></h2>
+          <div className="signature-tags">
+            <span>⚕ Pharma</span><b>•</b><span>⌕ Research</span><b>•</b><span>✦ Innovation</span><b>•</b><span>⌘ Technology</span>
+          </div>
+          <p className="signature-note">Building Knowledge. Advancing Healthcare.</p>
+        </section>
         <footer>REGULATORY AFFAIRS MASTER BOOK <span>·</span> LEARNING EDITION <span>·</span> VERIFY CURRENT OFFICIAL REQUIREMENTS BEFORE OPERATIONAL USE.</footer>
       </main>
     </div>
