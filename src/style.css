@@ -409,3 +409,166 @@ html, body, #root {
 @media (prefers-reduced-motion: reduce) {
   .side-panel { transition: none !important; }
 }
+
+
+/* CREATOR BRANDING — signature badge and premium footer card */
+.hero { position: relative; }
+.creator-badge {
+  position: absolute;
+  top: 22px;
+  right: clamp(18px, 3vw, 48px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid rgba(93, 218, 255, .8);
+  border-radius: 16px;
+  color: #f4fbff;
+  background: linear-gradient(135deg, rgba(7, 31, 68, .88), rgba(10, 80, 125, .72));
+  box-shadow: 0 0 22px rgba(20, 177, 255, .22), inset 0 0 18px rgba(255,255,255,.04);
+  backdrop-filter: blur(12px);
+}
+.creator-badge-star {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  color: #ffd36a;
+  background: rgba(255, 211, 106, .12);
+  font-size: 20px;
+}
+.creator-badge small, .creator-badge strong { display: block; }
+.creator-badge small {
+  color: #8fdcff;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin-bottom: 2px;
+}
+.creator-badge strong {
+  color: #fff;
+  font: 800 12px Manrope, sans-serif;
+}
+.creator-signature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 190px;
+  margin: 30px 0 0;
+  padding: 26px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f4f9ff;
+  border: 1px solid #168edc;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(0, 175, 255, .28), transparent 48%),
+    linear-gradient(115deg, #06152d 0%, #092b5a 48%, #061a38 100%);
+  box-shadow: 0 16px 45px rgba(0, 46, 104, .22), inset 0 0 28px rgba(33, 161, 255, .08);
+}
+.creator-signature:before,
+.creator-signature:after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #16c9ff, #8cecff, #16c9ff, transparent);
+  opacity: .85;
+  z-index: -1;
+}
+.creator-signature:before { top: 12px; }
+.creator-signature:after { bottom: 12px; }
+.signature-glow {
+  position: absolute;
+  width: 250px;
+  height: 100px;
+  top: -70px;
+  left: calc(50% - 125px);
+  border-radius: 50%;
+  background: #18baff;
+  filter: blur(55px);
+  opacity: .3;
+  z-index: -1;
+}
+.signature-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #d8eaff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.signature-kicker span {
+  display: block;
+  width: clamp(24px, 6vw, 76px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #18d5ff);
+}
+.signature-kicker span:last-child {
+  transform: rotate(180deg);
+}
+.creator-signature h2 {
+  margin: 7px 0 10px;
+  color: #f7fbff;
+  font: 900 clamp(34px, 5vw, 54px)/1.1 Manrope, sans-serif;
+  letter-spacing: -1.8px;
+  text-shadow: 0 5px 24px rgba(0, 174, 255, .22);
+}
+.creator-signature h2 em {
+  color: #31d7f3;
+  font-style: italic;
+}
+.signature-tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: #f0f7ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.signature-tags b { color: #35c9ed; }
+.signature-note {
+  margin: 13px 0 0;
+  color: #b8d8f5;
+  font: italic 500 13px Manrope, sans-serif;
+  letter-spacing: .2px;
+}
+.creator-signature + footer {
+  padding-top: 16px;
+}
+@media (max-width: 760px) {
+  .creator-badge {
+    top: 12px;
+    right: 68px;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 12px;
+  }
+  .creator-badge-star { width: 25px; height: 25px; font-size: 16px; }
+  .creator-badge small { font-size: 7px; }
+  .creator-badge strong { font-size: 10px; }
+  .hero-copy { padding-top: 36px; }
+  .creator-signature {
+    min-height: 175px;
+    padding: 25px 12px;
+    border-radius: 16px;
+  }
+  .signature-kicker { font-size: 8px; letter-spacing: 1.3px; gap: 7px; }
+  .signature-tags { gap: 6px; font-size: 10px; }
+  .signature-note { font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .creator-badge { right: 62px; padding: 6px 8px; }
+  .creator-badge strong { font-size: 9px; }
+  .signature-tags { max-width: 260px; }
+}
